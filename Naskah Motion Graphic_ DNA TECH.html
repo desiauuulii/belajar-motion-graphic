@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naskah Motion Graphic: DNA TECH</title>
+<meta name="claude:search" content="Naskah dan preview motion graphic edukasi DNA TECH berdurasi 1 menit dengan warna colorful. Berisi enam scene tentang struktur DNA, sekuensing, PCR, dan elektroforesis gel, lengkap dengan teks layar dan narasi berbahasa Indonesia.">
+<style>
+:root{--ink:#1b1340;--mute:#5b5680}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Inter,Arial,sans-serif;background:#f4f1ff;color:var(--ink);padding:32px}
+h1{font-size:30px;margin-bottom:6px}
+.sub{color:var(--mute);margin-bottom:24px}
+#player{position:relative;width:100%;max-width:960px;aspect-ratio:16/9;margin:0 auto;border-radius:18px;overflow:hidden;background:#120a33;box-shadow:0 20px 50px rgba(40,20,90,.3)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;opacity:0;transition:opacity .8s;padding:40px}
+.scene.on{opacity:1}
+.scene h2{font-size:clamp(26px,4.2vw,50px);font-weight:800;text-shadow:0 4px 20px rgba(0,0,0,.35);line-height:1.2}
+.scene p{font-size:clamp(15px,2vw,22px);margin-top:14px;background:rgba(0,0,0,.35);padding:8px 16px;border-radius:12px;max-width:85%}
+.letters{display:flex;gap:10px;margin-top:22px}
+.letters span{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:22px;color:#120a33;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.bands{margin-top:22px;width:70%;display:flex;flex-direction:column;gap:12px}
+.lane{height:14px;background:rgba(255,255,255,.15);border-radius:8px;position:relative;overflow:hidden}
+.lane i{position:absolute;top:0;height:100%;border-radius:8px;animation:run 3s ease-in-out infinite alternate}
+@keyframes run{from{width:10%}to{width:var(--w)}}
+.cells{margin-top:20px;display:flex;gap:14px}
+.cells b{width:46px;height:46px;border-radius:50%;animation:split 2.4s ease-in-out infinite}
+@keyframes split{50%{transform:scale(1.25)}}
+#ctrl{max-width:960px;margin:16px auto 0;display:flex;gap:12px;align-items:center}
+button{border:0;border-radius:40px;padding:12px 26px;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(90deg,#ff6ea8,#ffb547,#4ee3b3,#5aa9ff,#b57cff);cursor:pointer}
+#prog{flex:1;height:8px;border-radius:6px;background:#ddd6ff;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff6ea8,#ffb547,#4ee3b3,#5aa9ff,#b57cff);transition:width .5s linear}
+table{width:100%;max-width:960px;margin:32px auto 0;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(40,20,90,.08);font-size:15px}
+th{background:var(--ink);color:#fff;text-align:left;padding:12px 14px}
+td{padding:12px 14px;vertical-align:top;border-top:1px solid #ece8ff;line-height:1.5}
+td.n{font-weight:800;color:#7b4dff;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<h1>Naskah Motion Graphic: DNA TECH</h1>
+<p class="sub">Durasi 60 detik · Format 16:9 · Bahasa Indonesia · Warna colorful</p>
+
+<div id="player">
+  <canvas id="cv" width="960" height="540"></canvas>
+  <div id="scenes"></div>
+</div>
+<div id="ctrl">
+  <button id="play">Putar</button>
+  <div id="prog"><i></i></div>
+</div>
+
+<table>
+  <thead><tr><th>Scene</th><th>Waktu</th><th>Visual</th><th>Teks layar</th><th>Narasi</th></tr></thead>
+  <tbody id="tbl"></tbody>
+</table>
+
+<script>
+const S=[
+{n:"1",dur:8,c:["#ff6ea8","#b57cff"],t:"DNA TECH",sub:"Membaca Kehidupan Melalui Genetika",vis:"Heliks DNA berputar dengan warna pelangi, judul muncul perlahan.",nar:"Setiap makhluk hidup menyimpan informasi kehidupannya di dalam DNA."},
+{n:"2",dur:10,c:["#ffb547","#ff6ea8"],t:"Struktur DNA",sub:"Dua untai nukleotida berpasangan: A–T dan G–C",vis:"Dua untai DNA terbuka, huruf basa A, T, G, dan C muncul lalu berpasangan.",nar:"DNA tersusun dari dua untai nukleotida yang berpasangan. Adenin berpasangan dengan timin, dan guanin berpasangan dengan sitosin.",letters:["A","T","G","C"]},
+{n:"3",dur:12,c:["#4ee3b3","#5aa9ff"],t:"Sekuensing DNA",sub:"Membaca urutan basa nitrogen untuk mengetahui informasi genetik",vis:"Pita DNA bergerak melewati pemindai, setiap basa terbaca dan berwarna.",nar:"Teknologi sekuensing DNA membaca urutan basa nitrogen. Dari urutan ini, para ilmuwan dapat mengetahui informasi genetik suatu organisme.",letters:["A","G","C","T","T","A"]},
+{n:"4",dur:12,c:["#5aa9ff","#4ee3b3"],t:"PCR (Polymerase Chain Reaction)",sub:"Memperbanyak fragmen DNA hingga cukup untuk dianalisis",vis:"Satu molekul DNA terbelah dan tiap salinannya membentuk dua, lalu empat, lalu seterusnya.",nar:"Reaksi berantai polimerase, atau PCR, memperbanyak fragmen DNA. Setiap siklus menggandakan jumlah DNA, sehingga jumlahnya cukup untuk dianalisis.",cells:true},
+{n:"5",dur:12,c:["#b57cff","#ffb547"],t:"Elektroforesis Gel",sub:"Memisahkan fragmen DNA berdasarkan ukurannya",vis:"Sampel DNA bergerak di dalam gel. Fragmen kecil bergerak lebih jauh.",nar:"Elektroforesis gel memisahkan fragmen DNA berdasarkan ukurannya. Fragmen yang lebih kecil bergerak lebih jauh di dalam gel.",bands:true},
+{n:"6",dur:6,c:["#ff6ea8","#4ee3b3","#5aa9ff"],t:"DNA TECH",sub:"Membaca kehidupan untuk masa depan kesehatan dan pertanian",vis:"Semua warna berpadu menjadi heliks DNA yang utuh. Logo muncul di tengah.",nar:"DNA Tech membantu kita membaca kehidupan untuk masa depan kesehatan dan pertanian yang lebih baik."}
+];
+const total=S.reduce((a,b)=>a+b.dur,0);
+
+/* build scenes */
+const box=document.getElementById('scenes');
+S.forEach((s,i)=>{
+  const el=document.createElement('div');el.className='scene';
+  el.style.background=`linear-gradient(135deg,${s.c[0]}cc,${s.c[s.c.length-1]}cc)`;
+  let extra='';
+  if(s.letters)extra='<div class="letters">'+s.letters.map((l,k)=>`<span style="background:${['#ffd166','#06d6a0','#ef476f','#118ab2'][k%4]};animation-delay:${k*.15}s">${l}</span>`).join('')+'</div>';
+  if(s.cells)extra='<div class="cells">'+['#ffd166','#06d6a0','#ef476f','#118ab2'].map((c,k)=>`<b style="background:${c};animation-delay:${k*.3}s"></b>`).join('')+'</div>';
+  if(s.bands)extra='<div class="bands">'+[['#ffd166',90],['#06d6a0',60],['#ef476f',35],['#118ab2',18]].map(([c,w],k)=>`<div class="lane"><i style="background:${c};--w:${w}%;animation-delay:${k*.2}s"></i></div>`).join('')+'</div>';
+  el.innerHTML=`<h2>${s.t}</h2>${extra}<p>${s.sub}</p>`;
+  box.appendChild(el);
+});
+
+/* naskah table */
+let t=0;
+document.getElementById('tbl').innerHTML=S.map(s=>{
+  const a=t;t+=s.dur;
+  return `<tr><td class="n">Scene ${s.n}</td><td>${a}–${t} dtk</td><td>${s.vis}</td><td><b>${s.t}</b><br>${s.sub}</td><td>${s.nar}</td></tr>`;
+}).join('');
+
+/* animated DNA background */
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');let ft=0;
+function bg(){cx.clearRect(0,0,960,540);const hue=(ft*30)%360;
+  for(let i=0;i<40;i++){const y=i*14-10,ph=i*.3+ft*2;
+    const x1=480+Math.cos(ph)*220,x2=480+Math.cos(ph+Math.PI)*220;
+    cx.fillStyle=`hsla(${(hue+i*8)%360},90%,65%,.55)`;
+    cx.beginPath();cx.arc(x1,y*1.2,7,0,7);cx.fill();
+    cx.beginPath();cx.arc(x2,y*1.2,7,0,7);cx.fill();
+    if(i%3==0){cx.strokeStyle='rgba(255,255,255,.25)';cx.lineWidth=2;cx.beginPath();cx.moveTo(x1,y*1.2);cx.lineTo(x2,y*1.2);cx.stroke();}}
+  ft+=.012;requestAnimationFrame(bg);}
+bg();
+
+/* playback */
+let idx=-1,timer=null,elapsed=0,tick=null;
+const bar=document.querySelector('#prog i');
+function show(i){
+  document.querySelectorAll('.scene').forEach((e,k)=>e.classList.toggle('on',k===i));
+}
+function play(){
+  stop();
+  let i=0,left=0;
+  function next(){
+    if(i>=S.length){stop();return;}
+    show(i);
+    const dur=S[i].dur;const start=Date.now();let base=elapsed;
+    tick=setInterval(()=>{const e=base+(Date.now()-start)/1000;bar.style.width=(e/total*100)+'%';},100);
+    timer=setTimeout(()=>{clearInterval(tick);elapsed=base+dur;i++;next();},dur*1000);
+  }
+  next();
+}
+function stop(){clearTimeout(timer);clearInterval(tick);document.querySelectorAll('.scene').forEach(e=>e.classList.remove('on'));bar.style.width='0%';elapsed=0;}
+document.getElementById('play').onclick=()=>{ if(timer)stop(); else play(); };
+</script>
+</body>
+</html>
